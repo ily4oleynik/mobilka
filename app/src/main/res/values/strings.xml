@@ -1,0 +1,264 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Калории PRO</string>
+    <string name="diary">Дневник питания</string>
+    <string name="add_meal">Добавить блюдо</string>
+    <string name="food_database">Продукты</string>
+    <string name="stats">Обзор питания</string>
+    <string name="settings">Настройки питания</string>
+    <string name="about">Об авторе</string>
+    <string name="back">Назад</string>
+    <string name="previous_day">Предыдущий день</string>
+    <string name="next_day">Следующий день</string>
+    <string name="daily_summary">ИТОГО ЗА ДЕНЬ</string>
+    <string name="calorie_total">%1$s / %2$s %3$s</string>
+    <string name="remaining">Осталось %1$s %2$s</string>
+    <string name="exceeded">Лимит превышен на %1$s %2$s</string>
+    <string name="limit_notice">Лимит превышен. Итог и рамка выделены красным.</string>
+    <string name="macros">Белки, жиры и углеводы</string>
+    <string name="protein">Белки</string>
+    <string name="fat">Жиры</string>
+    <string name="carbs">Углеводы</string>
+    <string name="macro_total">%1$s / %2$s г</string>
+    <string name="meal_summary">%1$s · %2$s %3$s  ›</string>
+    <string name="meals">Дневник питания</string>
+    <string name="quick_snacks">Быстрый перекус</string>
+    <string name="apple">Яблоко · 150 г</string>
+    <string name="banana">Банан · 120 г</string>
+    <string name="yogurt">Йогурт · 150 г</string>
+    <string name="meal_type">Приём пищи</string>
+    <string name="food">Продукт</string>
+    <string name="food_hint">Начни вводить название</string>
+    <string name="grams">Масса порции, г</string>
+    <string name="grams_hint">Например, 150</string>
+    <string name="save">Сохранить</string>
+    <string name="cancel">Отмена</string>
+    <string name="preview">Пищевая ценность порции</string>
+    <string name="energy_value">%1$s %2$s</string>
+    <string name="macro_detail">Б: %1$s г   Ж: %2$s г   У: %3$s г</string>
+    <string name="food_error">Выбери продукт из списка</string>
+    <string name="grams_error">Введи массу от 1 до 5000 г</string>
+    <string name="saved">Блюдо добавлено</string>
+    <string name="storage_error">Не удалось сохранить данные. Попробуй ещё раз.</string>
+    <string name="search_hint">Поиск по названию</string>
+    <string name="category">Категория</string>
+    <string name="shown">Показано: %1$d из %2$d</string>
+    <string name="per_100">%1$s %2$s / 100 г</string>
+    <string name="portion">%1$s г · %2$s %3$s</string>
+    <string name="delete">Удалить</string>
+    <string name="delete_title">Удалить запись?</string>
+    <string name="delete_message">Удалить «%1$s» из дневника?</string>
+    <string name="no_meals">В этот день пока нет записей. Добавь первое блюдо.</string>
+    <string name="empty_section">Пока пусто</string>
+    <string name="no_foods">Ничего не найдено. Измени запрос или категорию.</string>
+    <string name="stats_period">Семь дней до %1$s включительно</string>
+    <string name="average">В среднем за день: %1$s %2$s</string>
+    <string name="days_summary">В пределах цели: %1$d   Превышение: %2$d</string>
+    <string name="average_macros">Средние БЖУ: %1$s / %2$s / %3$s г</string>
+    <string name="stats_note">Среднее рассчитано за все 7 дней, включая дни без записей. Линия показывает текущую цель.</string>
+    <string name="chart_accessibility">Калории по дням: %1$s. Цель: %2$s %3$s.</string>
+    <string name="daily_goal">Дневная цель</string>
+    <string name="goal_value">%1$d ккал</string>
+    <string name="macro_distribution">Доли БЖУ в калорийности</string>
+    <string name="protein_percent">Белки: %1$d%%</string>
+    <string name="fat_percent">Жиры: %1$d%%</string>
+    <string name="carbs_percent">Углеводы: %1$d%%</string>
+    <string name="macro_settings_note">Углеводы дополняют белки и жиры до 100%%. В граммах: Б %1$s · Ж %2$s · У %3$s.</string>
+    <string name="energy_unit">Единицы энергии</string>
+    <string name="show_macros">Показывать БЖУ в дневнике</string>
+    <string name="save_settings">Сохранить настройки</string>
+    <string name="settings_saved">Настройки сохранены</string>
+    <string name="reset">Удалить все записи</string>
+    <string name="reset_title">Очистить дневник?</string>
+    <string name="reset_message">Будут удалены записи за все даты. Настройки сохранятся. Отменить удаление нельзя.</string>
+    <string name="reset_done">Дневник очищен</string>
+    <string name="author_name">Олейник Илья</string>
+    <string name="author_group">403-ИС-23</string>
+    <string name="author_supervisor">Кусков Федор Витальевич</string>
+    <string name="author_text">Индивидуальный проект на тему «Счётчик калорий PRO» по дисциплине «МДК.01.03. Разработка мобильных приложений».
+Проект подготовил студент %1$s группы %2$s.
+Руководитель проекта %3$s.</string>
+    <string name="author_avatar">Аватар студента</string>
+    <string name="nutrition_note">Пищевая ценность продуктов приблизительная. Сверяй значения с упаковкой.</string>
+    <string name="kcal">ккал</string>
+    <string name="kj">кДж</string>
+    <string name="chart_day">%1$s: %2$s %3$s</string>
+    <string-array name="meal_types">
+        <item>Завтрак</item>
+        <item>Обед</item>
+        <item>Ужин</item>
+        <item>Перекус</item>
+    </string-array>
+    <string-array name="categories">
+        <item>Все</item>
+        <item>Крупы и хлеб</item>
+        <item>Мясо и рыба</item>
+        <item>Молочные и яйца</item>
+        <item>Овощи</item>
+        <item>Фрукты и ягоды</item>
+        <item>Орехи и масла</item>
+        <item>Бобовые</item>
+        <item>Готовые блюда</item>
+        <item>Сладости и напитки</item>
+    </string-array>
+    <string-array name="energy_units">
+        <item>ккал</item>
+        <item>кДж</item>
+    </string-array>
+    <string-array name="food_names">
+        <item>Овсяные хлопья</item>
+        <item>Яйцо куриное</item>
+        <item>Кофе без сахара</item>
+        <item>Куриная грудка</item>
+        <item>Творог 5%</item>
+        <item>Рис отварной</item>
+        <item>Яблоко</item>
+        <item>Банан</item>
+        <item>Йогурт натуральный</item>
+        <item>Молоко 2,5%</item>
+        <item>Кефир 1%</item>
+        <item>Сыр твёрдый</item>
+        <item>Гречка отварная</item>
+        <item>Макароны отварные</item>
+        <item>Картофель отварной</item>
+        <item>Хлеб ржаной</item>
+        <item>Хлеб пшеничный</item>
+        <item>Лосось</item>
+        <item>Тунец в собственном соку</item>
+        <item>Говядина нежирная</item>
+        <item>Индейка</item>
+        <item>Свинина</item>
+        <item>Огурец</item>
+        <item>Помидор</item>
+        <item>Морковь</item>
+        <item>Капуста белокочанная</item>
+        <item>Брокколи</item>
+        <item>Кабачок</item>
+        <item>Перец сладкий</item>
+        <item>Апельсин</item>
+        <item>Груша</item>
+        <item>Виноград</item>
+        <item>Клубника</item>
+        <item>Черника</item>
+        <item>Авокадо</item>
+        <item>Миндаль</item>
+        <item>Грецкий орех</item>
+        <item>Арахис</item>
+        <item>Масло оливковое</item>
+        <item>Масло сливочное</item>
+        <item>Сметана 15%</item>
+        <item>Чечевица отварная</item>
+        <item>Фасоль отварная</item>
+        <item>Нут отварной</item>
+        <item>Борщ</item>
+        <item>Суп куриный</item>
+        <item>Шоколад тёмный</item>
+        <item>Мёд</item>
+        <item>Печенье овсяное</item>
+        <item>Сок яблочный</item>
+    </string-array>
+    <string name="default_grams">100</string>
+    <string name="edit_meal">Редактировать запись</string>
+    <string name="meal_details">Запись в дневнике</string>
+    <string name="edit">Изменить порцию</string>
+    <string name="entry_missing">Запись больше не существует</string>
+    <string name="food_sort">Сортировка</string>
+    <string name="sort_name">По названию</string>
+    <string name="sort_energy">По калорийности</string>
+    <string name="sort_protein">По белку</string>
+    <string name="export">Экспорт дневника в CSV</string>
+    <string name="export_done">Файл сохранён</string>
+    <string name="export_error">Не удалось сохранить файл</string>
+    <string name="csv_header">Дата;Приём пищи;Продукт;Граммы;Ккал;Белки;Жиры;Углеводы</string>
+    <string name="nav_diary">Дневник</string>
+    <string name="nav_food">Продукты</string>
+    <string name="nav_stats">Обзор</string>
+    <string name="nav_settings">Я</string>
+    <string name="snack_apple">Яблоко
+150 г</string>
+    <string name="snack_banana">Банан
+120 г</string>
+    <string name="snack_yogurt">Йогурт
+150 г</string>
+    <string name="percent">%1$d%%</string>
+    <string name="tap_details">Нажми на запись, чтобы посмотреть или изменить порцию</string>
+    <string name="import_food">Найти по штрихкоду</string>
+    <string name="barcode">Штрихкод EAN / UPC</string>
+    <string name="barcode_hint">Например, 3017620422003</string>
+    <string name="fetch_food">Найти продукт</string>
+    <string name="import_save">Сохранить в мою базу</string>
+    <string name="import_loading">Получаем данные…</string>
+    <string name="import_source">Данные: Open Food Facts · ODbL. Проверь значения по упаковке.</string>
+    <string name="import_error">Не удалось получить продукт. Проверь штрихкод и подключение к интернету.</string>
+    <string name="barcode_error">Нужно 8, 12, 13 или 14 цифр</string>
+    <string name="import_done">Продукт сохранён в базе</string>
+    <string name="reminder">Напоминать о дневнике в 20:00</string>
+    <string name="reminder_title">Как прошёл день?</string>
+    <string name="reminder_text">Запиши приёмы пищи и посмотри дневной баланс.</string>
+    <string name="reminder_channel">Дневник питания</string>
+    <string name="reminder_denied">Для напоминаний разреши уведомления в настройках приложения</string>
+    <string name="import_attribution">%1$s · Open Food Facts</string>
+    <string name="account">Мой аккаунт</string>
+    <string name="local_account">Аккаунт на сервере</string>
+    <string name="account_note">Дневники и параметры аккаунтов хранятся в PostgreSQL. У каждого пользователя свои данные.</string>
+    <string name="login_hint">Логин: от 3 латинских букв или цифр</string>
+    <string name="password_hint">Пароль: не менее 8 символов</string>
+    <string name="recovery_hint">Резервный код для восстановления</string>
+    <string name="sign_in">Войти</string>
+    <string name="register">Создать профиль</string>
+    <string name="guest">Продолжить как гость</string>
+    <string name="reset_password">Сменить пароль по резервному коду</string>
+    <string name="account_error">Проверь данные. Логин должен быть уникальным, пароль — от 8 символов.</string>
+    <string name="recovery_title">Сохрани резервный код</string>
+    <string name="recovery_message">Этот код позволяет сменить пароль на этом устройстве. Сохрани его отдельно:
+
+%1$s</string>
+    <string name="account_success">Профиль выбран</string>
+    <string name="ok">Готово</string>
+    <string name="profile_title">Мой профиль</string>
+    <string name="eaten">Съедено</string>
+    <string name="left">Осталось</string>
+    <string name="goal_label">Цель</string>
+    <string name="meal_empty">Пока нет продуктов</string>
+    <string name="meal_more">Ещё продуктов: %1$d</string>
+    <string name="add_to_meal">Добавить в %1$s</string>
+    <string name="profile_guest">Гость</string>
+    <string name="profile_guest_status">Гостевой режим</string>
+    <string name="profile_status">Выполнен вход · %1$s</string>
+    <string name="profile_edit">Изменить профиль</string>
+    <string name="profile_photo">Добавить фото</string>
+    <string name="profile_photo_error">Не удалось открыть фото. Выбери изображение до 8 МБ.</string>
+    <string name="profile_name">Имя</string>
+    <string name="profile_weight">Текущий вес, кг</string>
+    <string name="profile_target">Целевой вес, кг</string>
+    <string name="profile_height">Рост, см</string>
+    <string name="profile_unspecified">Не указан</string>
+    <string name="weight_value">%1$s кг</string>
+    <string name="height_value">%1$s см</string>
+    <string name="weight_short">Вес</string>
+    <string name="target_short">Целевой вес</string>
+    <string name="height_short">Рост</string>
+    <string name="profile_invalid">Проверь значения: вес 20–400 кг, рост 100–250 см. Поля можно оставить пустыми.</string>
+    <string name="profile_records">Записей в дневнике: %1$d · Дней с записями: %2$d</string>
+    <string name="profile_goals">Цели калорий и БЖУ</string>
+    <string name="profile_settings">Параметры и экспорт</string>
+    <string name="profile_switch">Сменить аккаунт</string>
+    <string name="profile_signin">Войти или зарегистрироваться</string>
+    <string name="profile_logout">Выйти из аккаунта</string>
+    <string name="logout_title">Выйти из профиля?</string>
+    <string name="logout_text">Данные останутся в этом профиле. Откроется гостевой дневник.</string>
+    <string name="profile_storage">Дневник и параметры сохраняются на сервере. Фото хранится на этом устройстве.</string>
+    <string name="login_title">Вход в профиль</string>
+    <string name="login_heading">С возвращением</string>
+    <string name="register_heading">Создай свой профиль</string>
+    <string name="recovery_heading">Восстановление пароля</string>
+    <string name="login_note">Войди, чтобы загрузить свой дневник, параметры и цели с сервера.</string>
+    <string name="register_note">Создай аккаунт на сервере и сохрани резервный код для восстановления пароля.</string>
+    <string name="recovery_note">Введи логин, новый пароль и резервный код, полученный при регистрации.</string>
+    <string name="back_to_login">Уже есть аккаунт? Войти</string>
+    <string name="forgot_password">Забыли пароль?</string>
+    <string name="login_busy">Подождите…</string>
+    <string name="profile_saved">Параметры профиля сохранены</string>
+    <string name="profile_goal_summary">%1$d ккал в день · Б %2$d%% · Ж %3$d%% · У %4$d%%</string>
+    <string name="profile_avatar">Фото профиля</string>
+<string name="server_response_error">Сервер вернул некорректный ответ</string><string name="server_unavailable">Нет соединения с сервером. Запустите сервер проекта и проверьте подключение устройства.</string><string name="sign_in_required">Для этого действия войдите в аккаунт</string><string name="food_unavailable">Продукт недоступен</string><string name="operation_failed">Не удалось выполнить операцию</string><string name="server_saving">Сохранение…</string><string name="offline_status">Нет связи с сервером. Показаны сохранённые данные. Нажми, чтобы повторить.</string><string name="role_admin">Администратор</string><string name="role_user">Пользователь</string><string name="server_profile_status">%1$s · %2$s</string><string name="admin_title">Управление каталогом</string><string name="admin_only">Доступ разрешён только администратору</string><string name="admin_note">Общие продукты доступны всем пользователям. Архивирование сохраняет историю дневников.</string><string name="admin_select">Выбрать общий продукт</string><string name="admin_new">Новый продукт</string><string name="admin_edit">Изменение продукта</string><string name="admin_new_button">Создать новый продукт</string><string name="admin_archive">Убрать из каталога</string><string name="admin_archive_note">Продукт исчезнет из списка для добавления, но останется в старых записях. Его можно вернуть кнопкой сохранения.</string><string name="admin_archived_name">%1$s (архив)</string><string name="admin_restore">Сохранить и вернуть в каталог</string><string name="admin_validation">Укажите название и пищевую ценность. Калории: 0–2000, БЖУ: 0–100 г на 100 г.</string><string name="admin_food_name">Название продукта</string><string name="admin_kcal">Калории на 100 г</string><string name="admin_protein">Белки на 100 г</string><string name="admin_fat">Жиры на 100 г</string><string name="admin_carbs">Углеводы на 100 г</string><string-array name="admin_categories"><item>Крупы и хлеб</item><item>Мясо и рыба</item><item>Молочные и яйца</item><item>Овощи</item><item>Фрукты и ягоды</item><item>Орехи и масла</item><item>Бобовые</item><item>Готовые блюда</item><item>Сладости и напитки</item></string-array></resources>

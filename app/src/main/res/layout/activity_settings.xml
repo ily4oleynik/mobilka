@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/view_header"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:background="@color/background"
+        app:layout_constraintTop_toBottomOf="@id/header"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <Button
+                style="@style/Widget.Secondary"
+                android:id="@+id/account"
+                android:text="@string/account"
+                android:layout_height="wrap_content"
+                android:minHeight="52dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp" />
+
+            <TextView
+                style="@style/Text.Label"
+                android:text="@string/daily_goal" />
+
+            <TextView
+                android:id="@+id/goalValue"
+                style="@style/Text.Title" />
+
+            <SeekBar
+                android:id="@+id/goal"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:max="70" />
+
+            <TextView
+                style="@style/Text.Label"
+                android:text="@string/macro_distribution" />
+
+            <TextView
+                android:id="@+id/proteinValue"
+                style="@style/Text.Body" />
+
+            <SeekBar
+                android:id="@+id/protein"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:max="50" />
+
+            <TextView
+                android:id="@+id/fatValue"
+                style="@style/Text.Body" />
+
+            <SeekBar
+                android:id="@+id/fat"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:max="40" />
+
+            <TextView
+                android:id="@+id/carbsValue"
+                style="@style/Text.Body" />
+
+            <TextView
+                android:id="@+id/macroNote"
+                style="@style/Text.Label" />
+
+            <TextView
+                style="@style/Text.Label"
+                android:text="@string/energy_unit" />
+
+            <Spinner
+                android:id="@+id/unit"
+                style="@style/Widget.Spinner"
+                android:entries="@array/energy_units" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/showMacros"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/show_macros"
+                android:minHeight="52dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/reminder"
+                android:text="@string/reminder"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="52dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp" />
+
+            <Button
+                android:id="@+id/save"
+                style="@style/Widget.Button"
+                android:text="@string/save_settings"
+                android:layout_height="wrap_content"
+                android:minHeight="52dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp" />
+
+            <Button
+                style="@style/Widget.Secondary"
+                android:id="@+id/export"
+                android:text="@string/export"
+                android:layout_height="wrap_content"
+                android:minHeight="52dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp" />
+
+            <Button
+                android:id="@+id/reset"
+                style="@style/Widget.Secondary"
+                android:text="@string/reset"
+                android:layout_height="wrap_content"
+                android:minHeight="52dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp" />
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

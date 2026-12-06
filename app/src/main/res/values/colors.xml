@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <color name="primary">#269B22</color>
+    <color name="primary_dark">#217B20</color>
+    <color name="background">#F2F4F5</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="ink">#232A2F</color>
+    <color name="muted">#768087</color>
+    <color name="line">#E3E7E9</color>
+    <color name="danger">#BA3535</color>
+    <color name="protein">#21775C</color>
+    <color name="fat">#AA762A</color>
+    <color name="carbs">#7364AF</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="selected">#EAF6E8</color>
+</resources>

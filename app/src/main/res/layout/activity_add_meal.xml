@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/view_header"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:background="@color/background"
+        app:layout_constraintTop_toBottomOf="@id/header"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                style="@style/Text.Label"
+                android:text="@string/meal_type" />
+
+            <Spinner
+                android:id="@+id/mealType"
+                style="@style/Widget.Spinner"
+                android:entries="@array/meal_types" />
+
+            <TextView
+                style="@style/Text.Label"
+                android:text="@string/food" />
+
+            <AutoCompleteTextView
+                android:id="@+id/foodInput"
+                style="@style/Widget.Input"
+                android:hint="@string/food_hint"
+                android:importantForAutofill="no"
+                android:inputType="textCapSentences"
+                android:completionThreshold="1" />
+
+            <TextView
+                style="@style/Text.Label"
+                android:text="@string/grams" />
+
+            <EditText
+                android:id="@+id/gramsInput"
+                style="@style/Widget.Input"
+                android:hint="@string/grams_hint"
+                android:importantForAutofill="no"
+                android:inputType="numberDecimal"
+                android:maxLength="7" />
+
+            <TextView
+                style="@style/Text.Label"
+                android:text="@string/preview" />
+
+            <LinearLayout
+                style="@style/Widget.Card">
+
+                <TextView
+                    android:id="@+id/energy"
+                    style="@style/Text.Hero" />
+
+                <TextView
+                    android:id="@+id/macroPreview"
+                    style="@style/Text.Body" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/save"
+                style="@style/Widget.Button"
+                android:text="@string/save"
+                android:layout_height="wrap_content"
+                android:minHeight="52dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp" />
+
+            <Button
+                android:id="@+id/cancel"
+                style="@style/Widget.Secondary"
+                android:text="@string/cancel"
+                android:layout_height="wrap_content"
+                android:minHeight="52dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp" />
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

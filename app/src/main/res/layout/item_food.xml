@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.Card"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    android:padding="12dp"
+    android:layout_marginBottom="8dp">
+
+    <TextView
+        android:id="@+id/name"
+        style="@style/Text.Title"
+        android:textSize="16sp"
+        android:layout_marginTop="0dp" />
+
+    <TextView
+        android:id="@+id/energy"
+        style="@style/Text.Body"
+        android:textSize="14sp"
+        android:layout_marginTop="4dp" />
+
+    <TextView
+        android:id="@+id/macros"
+        style="@style/Text.Label"
+        android:textSize="12sp"
+        android:layout_marginTop="4dp" />
+</LinearLayout>

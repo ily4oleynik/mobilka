@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/nameLabel"
+            style="@style/Text.Body"
+            android:textSize="13sp"
+            android:text="@string/profile_name"
+            android:layout_marginTop="10dp" />
+
+        <EditText
+            android:id="@+id/name"
+            style="@style/Widget.Input"
+            android:inputType="textPersonName"
+            android:importantForAutofill="no"
+            android:maxLength="32" />
+
+        <TextView
+            android:id="@+id/weightLabel"
+            style="@style/Text.Body"
+            android:textSize="13sp"
+            android:text="@string/profile_weight"
+            android:layout_marginTop="10dp" />
+
+        <EditText
+            android:id="@+id/weight"
+            style="@style/Widget.Input"
+            android:inputType="numberDecimal"
+            android:importantForAutofill="no"
+            android:maxLength="32" />
+
+        <TextView
+            android:id="@+id/targetLabel"
+            style="@style/Text.Body"
+            android:textSize="13sp"
+            android:text="@string/profile_target"
+            android:layout_marginTop="10dp" />
+
+        <EditText
+            android:id="@+id/target"
+            style="@style/Widget.Input"
+            android:inputType="numberDecimal"
+            android:importantForAutofill="no"
+            android:maxLength="32" />
+
+        <TextView
+            android:id="@+id/heightLabel"
+            style="@style/Text.Body"
+            android:textSize="13sp"
+            android:text="@string/profile_height"
+            android:layout_marginTop="10dp" />
+
+        <EditText
+            android:id="@+id/height"
+            style="@style/Widget.Input"
+            android:inputType="numberDecimal"
+            android:importantForAutofill="no"
+            android:maxLength="32" />
+    </LinearLayout>
+</ScrollView>

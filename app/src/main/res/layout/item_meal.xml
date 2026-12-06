@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.Card"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:baselineAligned="false">
+
+    <LinearLayout
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_width="0dp"
+        android:layout_weight="1">
+
+        <TextView
+            android:id="@+id/name"
+            style="@style/Text.Body" />
+
+        <TextView
+            android:id="@+id/details"
+            style="@style/Text.Label" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/delete"
+        style="@style/Widget.Icon"
+        android:src="@drawable/ic_delete"
+        android:contentDescription="@string/delete" />
+</LinearLayout>

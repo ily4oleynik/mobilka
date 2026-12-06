@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    
+    
+    
+    
+    
+    
+    
+    
+    <application android:usesCleartextTraffic="false" android:allowBackup="false" android:label="@string/app_name" android:icon="@drawable/ic_app" android:supportsRtl="true" android:theme="@style/Theme.CaloriePro">
+        
+        
+        
+        
+        
+        
+        
+        
+        <activity android:name=".AuthorActivity" android:exported="false"/>
+        
+        
+        
+        
+        
+        
+        
+        
+        <activity android:name=".SettingsActivity" android:exported="false"/>
+        
+        
+        
+        
+        
+        
+        
+        
+        <activity android:name=".StatsActivity" android:exported="false"/>
+        
+        
+        
+        
+        
+        
+        
+        
+        <activity android:name=".FoodDatabaseActivity" android:exported="false"/>
+        
+        
+        
+        
+        
+        
+        
+        
+        <activity android:name=".MealListActivity" android:exported="false"/>
+        
+        
+        
+        
+        
+        
+        
+        
+        <activity android:name=".AddMealActivity" android:exported="false"/>
+        
+        
+        
+        
+        
+        
+        
+        
+        <activity android:name=".MainActivity" android:exported="true">
+            
+            
+            
+            
+            
+            
+            
+            
+            <intent-filter>
+                
+                
+                
+                
+                
+                
+                
+                
+                <action android:name="android.intent.action.MAIN"/>
+                
+                
+                
+                
+                
+                
+                
+                
+                <category android:name="android.intent.category.LAUNCHER"/>
+                
+                
+                
+                
+            
+            
+            
+            
+            </intent-filter>
+            
+            
+            
+            
+        
+        
+        
+        
+        </activity>
+        
+        
+        
+        
+    
+        
+        
+        
+        <activity android:name=".MealDetailActivity" android:exported="false"/>
+        
+        
+        
+    
+        
+        
+        <activity android:name=".ImportFoodActivity" android:exported="false"/>
+        
+        
+        
+        
+        <receiver android:name=".MealReminder" android:exported="false">
+            
+            
+            
+            
+            <intent-filter>
+                
+                
+                
+                
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                
+                
+                
+                
+                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+                
+                
+            
+            
+            </intent-filter>
+            
+            
+        
+        
+        </receiver>
+        
+        
+    
+        
+        <activity android:name=".AdminActivity" android:exported="false"/>
+<activity android:name=".AccountActivity" android:exported="false"/>
+        
+    
+        <activity android:name=".ProfileActivity" android:exported="false"/>
+    </application>
+    
+    
+    
+    
+
+
+    
+    
+    <uses-permission android:name="android.permission.INTERNET"/>
+    
+    
+    
+    
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    
+    
+    
+    
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    
+    
+
+
+</manifest>
