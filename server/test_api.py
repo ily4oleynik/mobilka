@@ -8,7 +8,8 @@ def call(method,path,body=None,token=None):
     req=urllib.request.Request(BASE+path,data=None if body is None else json.dumps(body).encode(),headers=headers,method=method)
     try:
         with HTTP.open(req,timeout=20) as r:return r.status,json.load(r)
-    except urllib.error.HTTPError as e:return e.code,json.load(e)
+    except urllib.error.HTTPError as e:
+        with e:return e.code,json.load(e)
 class ApiTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

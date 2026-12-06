@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require __DIR__ . '/db.php';
+require __DIR__ . '/sync.php';
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
@@ -43,8 +44,13 @@ function snapshot(PDO $db, ?array $u): array {
     foreach ($foods as &$food) $food['active'] = in_array($food['active'], [true, 't', '1', 1], true);
     $profile = $u ? query($db, 'SELECT name,weight,target,height,preferences FROM profiles WHERE user_id=?', [$u['id']])->fetch() : null;
     if ($profile) $profile['preferences'] = json_decode($profile['preferences'], true, 32, JSON_THROW_ON_ERROR);
-    return ['user' => $u, 'profile' => $profile, 'foods' => $foods,
+    return ['revision' => $u ? (int)query($db, 'SELECT revision FROM app_users WHERE id=?', [$u['id']])->fetchColumn() : 0, 'user' => $u, 'profile' => $profile, 'foods' => $foods,
         'meals' => $u ? query($db, 'SELECT id,date,type,food,grams FROM meals WHERE user_id=? ORDER BY date,type,created_at,id', [$u['id']])->fetchAll() : []];
+}
+function respondMutation(PDO $db, array $user): never {
+    query($db,'UPDATE app_users SET revision=revision+1 WHERE id=?',[$user['id']]);
+    if ($db->inTransaction()) $db->commit();
+    respond(snapshot($db,$user));
 }
 function createSession(PDO $db, array $user, ?string $code = null): never {
     $token = bin2hex(random_bytes(32));
@@ -100,6 +106,11 @@ try {
         createSession($db, ['id' => $row['id'], 'login' => $row['login'], 'role' => $row['role']]);
     }
     $user = authenticate($db);
+    if ($path === '/sync' && $method === 'POST') synchronize($db, $user, body());
+    if (in_array($method, ['POST','PUT','DELETE'], true) && !str_starts_with((string)$path, '/auth/')) {
+        $db->beginTransaction();
+        query($db, 'SELECT revision FROM app_users WHERE id=? FOR UPDATE', [$user['id']]);
+    }
     if ($path === '/auth/logout' && $method === 'POST') {
         query($db, 'DELETE FROM sessions WHERE token_hash=?', [hash('sha256', substr($_SERVER['HTTP_AUTHORIZATION'], 7))]); respond(['ok' => true]);
     }
@@ -107,7 +118,7 @@ try {
         $b = body(); $values = [text($b, 'name', 32, true)];
         foreach (['weight', 'target', 'height'] as $field) $values[] = !isset($b[$field]) ? null : number($b, $field, $field === 'height' ? 100 : 20, $field === 'height' ? 250 : 400);
         $values[] = $user['id']; query($db, 'UPDATE profiles SET name=?,weight=?,target=?,height=? WHERE user_id=?', $values);
-        respond(snapshot($db, $user));
+        respondMutation($db, $user);
     }
     if ($path === '/preferences' && $method === 'PUT') {
         $b = body(); $k = number($b, 'goal', 500, 4000); $p = number($b, 'protein', 10, 60); $f = number($b, 'fat', 10, 50);
@@ -117,24 +128,24 @@ try {
             if (!isset($b[$field]) || !is_bool($b[$field])) fail('Неверный параметр: ' . $field, 422);
             $prefs[$field] = $b[$field];
         }
-        query($db, 'UPDATE profiles SET preferences=?::jsonb WHERE user_id=?', [json_encode($prefs), $user['id']]); respond(snapshot($db, $user));
+        query($db, 'UPDATE profiles SET preferences=?::jsonb WHERE user_id=?', [json_encode($prefs), $user['id']]); respondMutation($db, $user);
     }
     if ($path === '/foods' && $method === 'POST') {
         $b = body(); $barcode = text($b, 'barcode', 14);
         if (!preg_match('/^(?:[0-9]{8}|[0-9]{12,14})$/D', $barcode)) fail('Неверный штрихкод', 422);
         $values = foodValues($b);
         query($db, 'INSERT INTO foods(name,category,kcal,protein,fat,carbs,owner_id,barcode) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(owner_id,barcode) DO NOTHING', [...$values, $user['id'], $barcode]);
-        respond(snapshot($db, $user));
+        respondMutation($db, $user);
     }
     if ($path === '/meals' && $method === 'DELETE') {
-        query($db, 'DELETE FROM meals WHERE user_id=?', [$user['id']]); respond(snapshot($db, $user));
+        query($db, 'DELETE FROM meals WHERE user_id=?', [$user['id']]); respondMutation($db, $user);
     }
     if (($path === '/meals' && $method === 'POST') || (preg_match('~^/meals/([a-f0-9-]{36})$~D', (string)$path, $match) && in_array($method, ['PUT','DELETE'], true))) {
         $id = $method === 'POST' ? text($b = body(), 'id', 36) : $match[1];
         if (!preg_match('/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/D', $id)) fail('Неверный идентификатор', 422);
         if ($method !== 'POST' && !query($db, 'SELECT 1 FROM meals WHERE id=? AND user_id=?', [$id, $user['id']])->fetch()) fail('Запись не найдена', 404);
         if ($method === 'DELETE') {
-            query($db, 'DELETE FROM meals WHERE id=? AND user_id=?', [$id, $user['id']]); respond(snapshot($db, $user));
+            query($db, 'DELETE FROM meals WHERE id=? AND user_id=?', [$id, $user['id']]); respondMutation($db, $user);
         }
         $b = $method === 'POST' ? $b : body(); $date = text($b, 'date', 10);
         $d = DateTimeImmutable::createFromFormat('!Y-m-d', $date);
@@ -144,19 +155,19 @@ try {
         if (!query($db, 'SELECT 1 FROM foods WHERE id=? AND (owner_id IS NULL OR owner_id=?) AND active', [$food, $user['id']])->fetch()) fail('Продукт недоступен', 422);
         if ($method === 'POST') query($db, 'INSERT INTO meals(id,user_id,date,type,food,grams) VALUES(?,?,?,?,?,?)', [$id, $user['id'], $date, $type, $food, $grams]);
         else query($db, 'UPDATE meals SET date=?,type=?,food=?,grams=? WHERE id=? AND user_id=?', [$date,$type,$food,$grams,$id,$user['id']]);
-        respond(snapshot($db, $user));
+        respondMutation($db, $user);
     }
     if (str_starts_with((string)$path, '/admin/')) {
         if ($user['role'] !== 'admin') fail('Доступ разрешён только администратору', 403);
         if ($path === '/admin/foods' && $method === 'POST') {
-            query($db, 'INSERT INTO foods(name,category,kcal,protein,fat,carbs) VALUES(?,?,?,?,?,?)', foodValues(body())); respond(snapshot($db, $user));
+            query($db, 'INSERT INTO foods(name,category,kcal,protein,fat,carbs) VALUES(?,?,?,?,?,?)', foodValues(body())); respondMutation($db, $user);
         }
         if (preg_match('~^/admin/foods/([0-9]+)$~D', (string)$path, $match) && in_array($method, ['PUT','DELETE'], true)) {
             $id = (int)$match[1];
             if (!query($db, 'SELECT 1 FROM foods WHERE id=? AND owner_id IS NULL', [$id])->fetch()) fail('Общий продукт не найден', 404);
             if ($method === 'DELETE') query($db, 'UPDATE foods SET active=false WHERE id=?', [$id]);
             else { $b = body(); $values = foodValues($b); query($db, 'UPDATE foods SET name=?,category=?,kcal=?,protein=?,fat=?,carbs=?,active=true WHERE id=?', [...$values, $id]); }
-            respond(snapshot($db, $user));
+            respondMutation($db, $user);
         }
     }
     fail('Маршрут не найден', 404);

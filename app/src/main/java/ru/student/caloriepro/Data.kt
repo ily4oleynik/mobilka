@@ -10,8 +10,7 @@ data class Meal(val id: String, val date: String, val type: Int, val foodId: Int
 data class Preferences(val goal: Goal = Goal(), val kilojoules: Boolean = false, val showMacros: Boolean = true)
 
 /** Reads the last server snapshot. Authenticated writes go to PostgreSQL through ServerApi. */
-class Repository(private val context: Context) {
-    val api = ServerApi(context)
+class Repository(private val context: Context, val api: ServerApi = ServerApi(context)) {
     private fun state() = api.state()
     private val seed by lazy { context.assets.open("seed.json").bufferedReader().use { it.readText() } }
     val allFoods: List<Food> get() {

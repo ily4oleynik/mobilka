@@ -21,6 +21,22 @@ abstract class BaseActivity : AppCompatActivity() {
     private var operationBusy = false
     private var progress: androidx.appcompat.app.AlertDialog? = null
     private var connectionStatus: TextView? = null
+    private val timer=android.os.Handler(android.os.Looper.getMainLooper())
+    private var loading=false
+    private val retry=object: Runnable {
+        override fun run() { loadRemote();timer.postDelayed(this,15000) }
+    }
+    protected fun connectionStatus(offline: Boolean=false) {
+        val api=repository.api;val count=api.pending.count(api.owner)
+        connectionStatus?.apply {
+            isVisible=offline || count>0
+            text=when {
+                api.pending.status(api.owner)=="conflict" -> getString(R.string.sync_conflict_banner)
+                count>0 -> getString(R.string.sync_pending_banner,count)
+                else -> getString(R.string.offline_status)
+            }
+        }
+    }
     protected open fun onRemoteDataLoaded() = Unit
     protected fun showFailure(error: Throwable, fallback: Int = R.string.operation_failed) {
         androidx.appcompat.app.AlertDialog.Builder(this).setTitle(R.string.operation_failed)
@@ -36,27 +52,32 @@ abstract class BaseActivity : AppCompatActivity() {
             runOnUiThread {
                 if (isDestroyed || isFinishing) return@runOnUiThread
                 progress?.dismiss(); progress = null; operationBusy = false
-                result.onSuccess { connectionStatus?.isVisible = false; onSuccess(it) }
+                result.onSuccess { connectionStatus(); onSuccess(it) }
                     .onFailure { onFailure(); showFailure(it) }
             }
         }
     }
     private fun loadRemote() {
+        if(loading || isFinishing || isDestroyed) return
+        loading=true
         val owner = repository.api.owner
         network.execute {
             val result = runCatching { repository.sync() }
             runOnUiThread {
+                loading=false
                 if (isDestroyed || isFinishing || repository.api.owner != owner) return@runOnUiThread
-                connectionStatus?.isVisible = result.isFailure
-                if (result.isSuccess) onRemoteDataLoaded()
+                connectionStatus(result.isFailure)
+                onRemoteDataLoaded()
             }
         }
     }
     override fun onResume() {
         super.onResume()
-        if (this !is AccountActivity && this !is AuthorActivity) loadRemote()
+        if (this !is AccountActivity && this !is AuthorActivity) { loadRemote();timer.postDelayed(retry,15000) }
     }
+    override fun onPause() {timer.removeCallbacks(retry);super.onPause()}
     override fun onDestroy() {
+        timer.removeCallbacks(retry)
         progress?.dismiss(); network.shutdownNow(); super.onDestroy()
     }
     protected val repository by lazy { Repository(this) }
@@ -68,7 +89,7 @@ abstract class BaseActivity : AppCompatActivity() {
             setText(R.string.offline_status); textSize = 12f
             setPadding(dp(16),dp(8),dp(16),dp(8))
             setTextColor(ContextCompat.getColor(this@BaseActivity,R.color.danger))
-            isVisible = false; setOnClickListener { loadRemote() }
+            isVisible = false; setOnClickListener { if(repository.api.pending.count(repository.api.owner)>0 && this@BaseActivity !is SyncActivity) open(SyncActivity::class.java) else loadRemote() }
         }
         frame.addView(connectionStatus)
         frame.addView(root,android.widget.LinearLayout.LayoutParams(-1,0,1f))

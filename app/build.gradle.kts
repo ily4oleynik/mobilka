@@ -6,8 +6,8 @@ android {
         applicationId = "ru.student.caloriepro"
         minSdk = 26
         targetSdk = 37
-        versionCode = 5
-        versionName = "4.0"
+        versionCode = 6
+        versionName = "4.1"
         buildConfigField("String", "API_BASE_URL", "\"${providers.gradleProperty("apiBaseUrl").getOrElse("http://127.0.0.1:8088")}\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

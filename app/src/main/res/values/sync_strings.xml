@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_title">Синхронизация</string>
+    <string name="sync_conflict">Данные на сервере изменились. Выбери, какие изменения сохранить.</string>
+    <string name="sync_conflict_banner">Есть конфликт изменений. Нажми, чтобы разрешить.</string>
+    <string name="sync_pending_banner">На устройстве сохранено изменений: %1$d. Нажми для синхронизации.</string>
+    <string name="sync_full">Очередь заполнена. Синхронизируй или отмени ожидающие изменения.</string>
+    <string name="sync_clean">Все изменения отправлены на сервер</string>
+    <string name="sync_pending">Ожидают отправки: %1$d</string>
+    <string name="sync_retry">Синхронизировать сейчас</string>
+    <string name="sync_mine">Применить мои изменения</string>
+    <string name="sync_server">Отменить ожидающие изменения</string>
+    <string name="sync_mine_note">Применить ожидающие изменения поверх текущих данных сервера? Изменения тех же записей и полей на другом устройстве будут заменены. Если там удалена изменённая тобой запись, она будет восстановлена.</string>
+    <string name="sync_discard_note">Удалить все ещё не отправленные изменения этого аккаунта с устройства? Остальные данные на сервере сохранятся. Это действие нельзя отменить.</string>
+    <string name="sync_note">Дневник, профиль и цели можно менять без связи после первого входа. Очередь сохраняется при закрытии приложения. Отправка повторяется при открытии экрана и каждые 15 секунд, пока приложение активно. Вход, импорт продуктов и управление общим каталогом требуют связи.</string>
+    <string name="sync_operation">%1$d. %2$s</string>
+    <string name="sync_kind_meal_save">Добавление или изменение записи</string>
+    <string name="sync_kind_meal_delete">Удаление записи</string>
+    <string name="sync_kind_meal_clear">Очистка дневника</string>
+    <string name="sync_kind_profile">Изменение профиля</string>
+    <string name="sync_kind_preferences">Изменение целей и настроек</string>
+    <string name="profile_camera">Сделать фото</string>
+    <string name="camera_unavailable">Камера недоступна. Можно выбрать фото из галереи.</string>
+</resources>

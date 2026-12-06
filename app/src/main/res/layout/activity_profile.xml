@@ -183,6 +183,16 @@
                     android:layout_marginTop="0dp" />
             </LinearLayout>
 
+            <Button
+                android:id="@+id/takePhoto"
+                style="@style/Widget.Secondary"
+                android:text="@string/profile_camera" />
+
+            <Button
+                android:id="@+id/sync"
+                style="@style/Widget.Secondary"
+                android:text="@string/sync_title" />
+
             <TextView
                 android:id="@+id/records"
                 style="@style/Text.Body"
